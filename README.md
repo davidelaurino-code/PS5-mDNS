@@ -2,8 +2,6 @@
 
 **A lightweight IPv4 mDNS responder for PlayStation 5.** Advertises the hostname `ps5.local` on the local network, automatically mapped to the console's active LAN IPv4 address.
 
-This payload supports installation through **PS5 Payload Manager (PLDMGR)**, the project available at [https://github.com/itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager). The repository-based installation procedure described below has been tested specifically with **PLDMGR v0.6.6**.
-
 [GitHub repository](https://github.com/davidelaurino-code/PS5-mDNS) · [PLDMGR catalog URL](https://davidelaurino-code.github.io/PS5-mDNS/payloads.json) · [Latest release](https://github.com/davidelaurino-code/PS5-mDNS/releases/latest)
 
 | | |
@@ -16,7 +14,9 @@ This payload supports installation through **PS5 Payload Manager (PLDMGR)**, the
 
 Two installation methods are available. **The recommended method is through PLDMGR**, which lists the payload in its catalog and makes future updates easier to discover.
 
-### Recommended: install through PLDMGR
+### Recommended: install through 'PS5 Payload Manager'
+
+This payload can be installed through **PS5 Payload Manager (PLDMGR)**, available at [https://github.com/itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager). The repository-based installation procedure below has been tested with **PLDMGR v0.6.6**.
 
 1. Open PLDMGR and add this custom repository as a payload source:
    `https://davidelaurino-code.github.io/PS5-mDNS/payloads.json`
