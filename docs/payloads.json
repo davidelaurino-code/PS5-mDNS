@@ -7,7 +7,7 @@
       "name": "PS5-mDNS",
       "filename": "ps5-mDNS.elf",
       "url": "https://github.com/davidelaurino-code/PS5-mDNS/releases/latest/download/ps5-mDNS.elf",
-      "description": "IPv4 mDNS responder for PS5. Makes your PS5 reachable on the LAN at ps5.local.",
+      "description": "IPv4 mDNS responder for PS5. Makes your PS5 reachable on the LAN at `ps5.local`.",
       "version": "0.1.0b",
       "last_update": "2026-12-13",
       "category": "Networking",
