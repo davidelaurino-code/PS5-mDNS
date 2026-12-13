@@ -1,0 +1,13 @@
+# Generated PS5 payload and native Linux check executable
+/dist/*.elf
+/ps5-mDNS-linux
+
+# Compiler intermediate files
+*.o
+*.d
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
