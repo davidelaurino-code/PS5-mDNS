@@ -1,174 +1,93 @@
 # PS5-mDNS
 
-**A minimal IPv4 mDNS responder payload for PlayStation 5.**
+**A lightweight IPv4 mDNS responder for PlayStation 5.** Advertises the hostname `ps5.local` on the local network, automatically mapped to the console's active LAN IPv4 address.
+
+[GitHub repository](https://github.com/davidelaurino-code/PS5-mDNS) · [PLDMGR custom repository](https://davidelaurino-code.github.io/PS5-mDNS/payloads.json) · [Latest release](https://github.com/davidelaurino-code/PS5-mDNS/releases/latest)
 
 | | |
 |---|---|
 | Version | `0.1.0b` |
-| Author | `Davide Laurino` |
+| Author | Davide Laurino |
 | License | GPL-3.0-or-later |
+
+## Installation
+
+Two installation methods are available. **The recommended method is through PLDMGR**, which keeps the payload listed in the manager's catalog and makes future updates easier to discover.
+
+### Recommended: install through PLDMGR
+
+1. Open PLDMGR and add this custom repository as a payload source:
+   `https://davidelaurino-code.github.io/PS5-mDNS/payloads.json`
+2. Refresh or reload the payload sources.
+3. Find **PS5-mDNS** in the Networking category and install it.
+
+PLDMGR downloads the ELF from the project's latest GitHub Release. The catalog also provides the SHA-256 checksum so PLDMGR can verify the downloaded file.
+
+> The URL to add in PLDMGR is the **PLDMGR catalog URL above**, not the ordinary GitHub repository page URL.
+
+### Alternative: download the ELF manually
+
+1. Open the [latest GitHub Release](https://github.com/davidelaurino-code/PS5-mDNS/releases/latest).
+2. Download `ps5-mDNS.elf` from its assets.
+3. Load the ELF using the PS5 payload loader of your choice.
+
+The ELF is also available directly at:
+[`ps5-mDNS.elf`](https://github.com/davidelaurino-code/PS5-mDNS/releases/latest/download/ps5-mDNS.elf).
 
 ## What it does
 
-Publishes the single hostname **`ps5.local`**, mapped to the PS5's active LAN IPv4 address.
-
-- IPv4 multicast DNS: `224.0.0.251`, UDP port `5353`.
-- Sends startup announcements and refreshes the record every 60 seconds.
+- Publishes the single hostname **`ps5.local`**, mapped to the PS5's active LAN IPv4 address.
+- Uses IPv4 multicast DNS at `224.0.0.251`, UDP port `5353`.
+- Sends announcements at startup and refreshes the record every 60 seconds.
 - Answers mDNS `A` and `ANY` queries for `ps5.local`.
 - Sends a TTL-zero goodbye when it exits normally.
-- Selects an active IPv4 address at startup, preferring RFC1918 private addresses.
+- Selects an active IPv4 address, preferring RFC1918 private addresses.
 - Displays a startup notification on the PS5 screen.
-- Sets its process name to `ps5-mDNS.elf`, independently of the ELF loader's filename.
-- Does not provide conventional DNS, listen on port 53, configure the network, or publish IPv6 / DNS-SD records.
+- Sets its process name to `ps5-mDNS.elf`, independently of the filename used by the loader.
 
-The hostname and project version are defined as constants at the beginning of `src/ps5-mDNS.c`.
-
-## Usage
-
-Build the payload and load `dist/ps5-mDNS.elf` using an ELF loader of your choice. The loading method is outside the scope of this project.
+This is an mDNS responder, not a conventional DNS server: it does not listen on port 53, change network settings, forward DNS queries, or publish IPv6 / DNS-SD records.
 
 The payload remains active while its process is running. Load it again after rebooting the console or restarting the homebrew environment.
 
-## Build
+## Build from source
 
-### Prerequisites
+### Requirements
 
-- A Linux environment.
+- Linux (Windows users can use WSL).
 - GNU Make and the C build tools required by the SDK.
-- The **PS5 Payload SDK**, installed separately.
+- The [PS5 Payload SDK](https://github.com/ps5-payload-dev/sdk), installed separately.
 
-This project uses the PS5 Payload SDK maintained in its own repository:
+Follow the SDK's [official installation instructions](https://github.com/ps5-payload-dev/sdk#readme). This project does not modify or redistribute the SDK.
 
-- [Official GitHub repository](https://github.com/ps5-payload-dev/sdk)
-- [Official releases](https://github.com/ps5-payload-dev/sdk/releases)
-- [SDK installation instructions and documentation](https://github.com/ps5-payload-dev/sdk#readme)
-
-Install the SDK by following its official documentation. This project does not modify or redistribute the SDK.
-
-### Configure the SDK location
-
-Set the environment variable `PS5_PAYLOAD_SDK` to the SDK installation directory. Use the directory that contains `toolchain/`, `bin/`, and `target/` (in particular, `toolchain/prospero.mk`).
-
-For example, in Bash:
+Set `PS5_PAYLOAD_SDK` to the SDK installation directory (the directory containing `toolchain/prospero.mk`):
 
 ```sh
 export PS5_PAYLOAD_SDK="$HOME/path/to/ps5-payload-sdk"
 ```
 
-To keep this setting for future terminal sessions, add the export line to your shell startup file, such as `~/.bashrc` (Bash) or `~/.zshrc` (Zsh), then open a new terminal session. Replace the example path with the actual location of your SDK installation.
-
-On Windows, use a Linux environment such as WSL and follow the setup instructions for that Linux environment.
-
-### Compile
-
-From the repository directory, run:
+From the project directory, build the PS5 payload with:
 
 ```sh
 make
 ```
 
-The PS5 payload is generated at:
+The output is `dist/ps5-mDNS.elf`.
 
-```text
-dist/ps5-mDNS.elf
-```
-
-The repository can be located wherever you prefer; the output remains inside its `dist/` directory.
-
-To remove generated binaries:
-
-```sh
-make clean
-```
-
-An optional native Linux compilation check is available:
+Optional native Linux build check:
 
 ```sh
 make host
 ```
 
-This creates `ps5-mDNS-linux`. It is only a Linux build check and is **not** a PS5 payload.
+This creates `ps5-mDNS-linux`; it is only a Linux compilation check, not a PS5 payload. Use `make clean` to remove generated binaries.
 
-## Italiano
+## Project files and links
 
-**PS5-mDNS** è un payload per PlayStation 5 che pubblica il singolo hostname **`ps5.local`**, associandolo all'indirizzo IPv4 LAN attivo della console.
-
-- DNS multicast IPv4: `224.0.0.251`, porta UDP `5353`.
-- Invia annunci all'avvio e aggiorna il record ogni 60 secondi.
-- Risponde alle query mDNS di tipo `A` e `ANY` per `ps5.local`.
-- Invia un goodbye con TTL zero quando termina normalmente.
-- Seleziona un indirizzo IPv4 attivo, dando preferenza agli indirizzi privati RFC1918.
-- Mostra una notifica di avvio direttamente sullo schermo della PS5.
-- Imposta il nome del processo su `ps5-mDNS.elf`, indipendentemente dal nome del file usato dal loader.
-- Non è un server DNS tradizionale, non utilizza la porta 53, non modifica la configurazione di rete e non pubblica record IPv6 o DNS-SD.
-
-Hostname e versione del progetto sono definiti come costanti all'inizio di `src/ps5-mDNS.c`.
-
-### Utilizzo
-
-Compilare il payload ed eseguire `dist/ps5-mDNS.elf` con il loader preferito. Il metodo di caricamento non rientra nello scopo del progetto.
-
-Il payload resta attivo finché il relativo processo è in esecuzione. Dopo un riavvio della console o dell'ambiente homebrew è necessario caricarlo nuovamente.
-
-### Compilazione
-
-#### Prerequisiti
-
-- Un ambiente Linux.
-- GNU Make e gli strumenti di compilazione C richiesti dall'SDK.
-- **PS5 Payload SDK**, da installare separatamente.
-
-Questo progetto utilizza il PS5 Payload SDK, mantenuto nel suo repository dedicato:
-
-- [Repository GitHub ufficiale](https://github.com/ps5-payload-dev/sdk)
-- [Release ufficiali](https://github.com/ps5-payload-dev/sdk/releases)
-- [Istruzioni ufficiali di installazione e documentazione](https://github.com/ps5-payload-dev/sdk#readme)
-
-Installare l'SDK seguendo la sua documentazione ufficiale. Questo progetto non modifica né ridistribuisce l'SDK.
-
-#### Configurazione del percorso dell'SDK
-
-Impostare la variabile d'ambiente `PS5_PAYLOAD_SDK` affinché punti alla directory di installazione dell'SDK. Utilizzare la directory che contiene `toolchain/`, `bin/` e `target/` (in particolare `toolchain/prospero.mk`).
-
-Ad esempio, con Bash:
-
-```sh
-export PS5_PAYLOAD_SDK="$HOME/percorso/ps5-payload-sdk"
-```
-
-Per mantenere la configurazione nelle sessioni future, aggiungere la riga `export` al file di avvio della propria shell, ad esempio `~/.bashrc` (Bash) oppure `~/.zshrc` (Zsh), quindi aprire una nuova sessione del terminale. Sostituire il percorso di esempio con quello effettivo dell'SDK.
-
-Su Windows, utilizzare un ambiente Linux come WSL e seguire le istruzioni relative a tale ambiente Linux.
-
-#### Compilazione
-
-Dalla directory della repository, eseguire:
-
-```sh
-make
-```
-
-Il payload PS5 viene generato in:
-
-```text
-dist/ps5-mDNS.elf
-```
-
-La repository può essere collocata dove si preferisce: il risultato sarà sempre nella sua directory `dist/`.
-
-Per eliminare i binari generati:
-
-```sh
-make clean
-```
-
-È disponibile anche un controllo facoltativo di compilazione nativa Linux:
-
-```sh
-make host
-```
-
-Questo comando genera `ps5-mDNS-linux`. È soltanto un controllo di compilazione Linux e **non** è un payload PS5.
+- Source code: [`src/ps5-mDNS.c`](src/ps5-mDNS.c)
+- PLDMGR catalog: [`docs/payloads.json`](docs/payloads.json)
+- PLDMGR icon data: [`docs/icons.json`](docs/icons.json)
+- Releases: [GitHub Releases](https://github.com/davidelaurino-code/PS5-mDNS/releases)
+- Repository: [github.com/davidelaurino-code/PS5-mDNS](https://github.com/davidelaurino-code/PS5-mDNS)
 
 ## License
 
