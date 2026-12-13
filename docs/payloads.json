@@ -1,0 +1,19 @@
+{
+  "name": "PS5-mDNS",
+  "icons_url": "icons.json",
+  "payloads": [
+    {
+      "id": "ps5-mdns",
+      "name": "PS5-mDNS",
+      "filename": "ps5-mDNS.elf",
+      "url": "https://github.com/davidelaurino-code/PS5-mDNS/releases/latest/download/ps5-mDNS.elf",
+      "description": "A lightweight IPv4 mDNS responder for PlayStation 5. Advertises the hostname ps5.local on the local network, automatically mapped to the console's active LAN IPv4 address.",
+      "version": "0.1.0b",
+      "last_update": "2026-12-13",
+      "category": "Networking",
+      "checksum": "0fd7cee3819debb9e9430fbb52392d4b3f0e6590030469a34ccc76eb563d25fd",
+      "author": "MeNToRzcR3w",
+      "icon_key": "ps5-mdns"
+    }
+  ]
+}
